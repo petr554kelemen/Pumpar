@@ -80,3 +80,18 @@ test('stavNadrze: bod se počítá od poloviny předvolby, přetečení zvláš�
   assert.deepEqual(stavNadrze(50, 101).pasmo, 'nepocita');
   assert.deepEqual(stavNadrze(0, 0), { podil: 0, pasmo: 'nepocita' });
 });
+
+test('Predvolba: strop (kanystr 5 L) omezí klávesnici, předvolby i náhodu', () => {
+  const p = new Predvolba();
+  p.omez(500);
+  assert.equal(p.setiny, 500); // výchozích 10 L se zkrátí
+  p.nastavLitry(10);
+  assert.equal(p.setiny, 500);
+  for (const c of '9999') p.stiskni(c);
+  assert.equal(p.setiny, 500);
+  p.nahodna(() => 0.99);
+  assert.ok(p.setiny <= 500);
+  p.omez(); // mez zrušena
+  p.nastavLitry(10);
+  assert.equal(p.setiny, 1000);
+});

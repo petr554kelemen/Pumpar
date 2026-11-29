@@ -449,6 +449,8 @@ export class StationScene extends Phaser.Scene {
   /** SPZ tabulka auta vpravo vedle bargrafu; s animací přijede zprava (případně ji přitáhne vlečka). */
   private prijedAuto(auto: Auto, animace: boolean, vlecka?: Phaser.GameObjects.Text): void {
     this.autoStav = stavNadrzeAuta(auto, Date.now(), den());
+    // Kanystr (5 L) nejde předvolit na víc, než se do něj ještě vejde; auta a neznámé auto bez omezení.
+    this.predvolba.omez(auto.spz === KOD_KANYSTRU ? auto.kapacita - this.autoStav : undefined);
     this.autoObal?.destroy();
     this.napovedaKlaves.setVisible(false);
     const cil = { x: 1170, y: 320 };

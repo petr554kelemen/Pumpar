@@ -33,8 +33,17 @@ export class Predvolba {
   private cislice = '1000';
   private nove = true;
 
+  /** Horní mez předvolby (setiny L): u kanystru jen to, co se do něj ještě vejde. */
+  private strop = MAX_SETIN;
+
   get setiny(): number {
-    return Math.min(MAX_SETIN, Number(this.cislice) || 0);
+    return Math.min(this.strop, MAX_SETIN, Number(this.cislice) || 0);
+  }
+
+  /** Omezí předvolbu shora (nastaví i aktuální hodnotu); bez argumentu mez zruší. */
+  omez(strop: number = MAX_SETIN): void {
+    this.strop = Math.max(0, Math.min(MAX_SETIN, strop));
+    this.cislice = String(this.setiny);
   }
 
   stiskni(c: string): void {
@@ -53,15 +62,15 @@ export class Predvolba {
   }
 
   nastavLitry(litry: number): void {
-    this.cislice = String(Math.min(MAX_SETIN, Math.round(litry * 100)));
+    this.cislice = String(Math.min(this.strop, MAX_SETIN, Math.round(litry * 100)));
     this.nove = true;
   }
 
-  /** Náhodná předvolba 3,00–22,80 L (stará verze, bez obchodu). */
+  /** Náhodná předvolba 3,00–22,80 L (stará verze, bez obchodu); mez ji případně zkrátí. */
   nahodna(rng: () => number = Math.random): void {
     const cele = Math.floor(rng() * 20) + 3;
     const setiny = NAHODNE_SETINY[Math.floor(rng() * NAHODNE_SETINY.length)] ?? 0;
-    this.cislice = String(cele * 100 + setiny);
+    this.cislice = String(Math.min(this.strop, cele * 100 + setiny));
     this.nove = true;
   }
 
