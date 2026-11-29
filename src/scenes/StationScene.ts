@@ -319,6 +319,11 @@ export class StationScene extends Phaser.Scene {
     if (this.predvolba.setiny <= 0 || this.rezim) return;
     this.rezim = rezim;
     this.vysledek.setVisible(false);
+    // Základ bargrafu znovu z aktuálního obsahu (kanystr se mezitím mohl přelít), ne ze snímku z příjezdu.
+    if (this.auto?.spz === KOD_KANYSTRU && this.stojan.natankovano === 0) {
+      this.auto = garaz().kanystr();
+      this.autoStav = this.auto.stav0;
+    }
 
     const rychle = rezim === 'rychle';
     (rychle ? this.tlacitkoRychle : this.tlacitkoPomalu).obal.setScale(0.96);
