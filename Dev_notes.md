@@ -14,8 +14,8 @@ Popis hry, zásady návrhu a technická rozhodnutí jsou v [README.md](README.md
   testuje. **Vytisknout štítek kanystru `LA888`** (D30, Code128 jako `LA999`), do té doby napsat `LA888` + Enter.
   Sledovat: stíhá hráč auta na rezervě? Když se dvě sejdou, zvolí vlečku, nebo kanystr? Ukázat v dílně ✏️.
 - **Výkon 30 snímků/s** ✅ (2026-11-27) → rodič sleduje baterii při hraní (dřív ~40 %/h).
-- **Hlas** ✅ kód (2026-11-27, README → Hlas): 6 frází, služba `voice`. → **Rodič nastříhá MP3** (hlas Jakub; WAV všech
-  frází vygenerován do Stažených souborů `hlas_fraze_jakub.wav`) do `public/hlas/<klic>.mp3` – seznam klíčů a textů v README → Hlas. Bez souborů hra mlčí, nic se nerozbije.
+- **Hlas** ✅ (2026-11-30, README → Hlas): 6 frází (Jakub) nahrané, hlasitost sjednocena v GoldWave, MP3 v
+  `public/hlas/`, nasazeno a slyšet. Zdrojové WAV/MP3 v `zvuk/` (mimo git). Zbývá projít všechny hlášky ve hře.
 - **Auta se spotřebou 🚗⛽** ✅ (2026-11-27, README → Auta se spotřebou) → rodič vyzkouší s hráčem: pípnout autíčka
   (SPZ), sledovat 🅿️, tankovat konkrétní auto, vlečka `LA999`. **Vytisknout štítek vlečky `LA999`** (D30, Code128
   jako SPZ). Ladit tempo spotřeby (TODO). Hráči ukázat v dílně ✏️ (nové pravidlo).
@@ -33,7 +33,7 @@ Popis hry, zásady návrhu a technická rozhodnutí jsou v [README.md](README.md
   štítky `B…` už nalepené, vytisknout znovu https://petr554kelemen.github.io/Pumpar/karty.html (po nasazení).
 - **Dofukování kol 🛞 – ukázka pro hráče v dílně ✏️** (prototyp, ne schválené pravidlo): ukázat, nechat vyzkoušet,
   zapsat jeho připomínky; co „orazítkuje“, platí.
-  Hráč dál hraje starou verzi, novou uvidí až hotovou (Pravidla jsou zákon, bod 1).
+  Hráč novou verzi uvidí až hotovou (Pravidla jsou zákon, bod 1). Stará verze byla 2026-11-30 smazána.
 - **Odemykání benzínky 🔒 + hodiny – ukázka hráči v dílně ✏️** (prototyp hotový, viz Plán → Otevírání benzínky):
   volba obsluha/zákazník, kód nebo karta, čekání na otevírací dobu podle hodin. Zapsat jeho připomínky.
 - Fáze 1: vytisknout testovací list (https://petr554kelemen.github.io/Pumpar/tisk.html), zalaminovat,
@@ -128,7 +128,7 @@ Popis hry, zásady návrhu a technická rozhodnutí jsou v [README.md](README.md
     těžší trefa, větší bonus. Návrh: rychlost **násobí** odměnu za přesnost (rychle + vedle = pořád 0 → nevznikne
     nový podfuk). Volba: dvě pistole (🐢/🐇) nebo délka držení. **Do dílny ✏️:** velikost bonusu (×2 / +2),
     způsob volby, rychlá pistole od začátku nebo až po zvládnutí pomalé. Nanečisto: konvička vs. kelímek, čárka.
-  - Starou verzi (`public/stara-verze.html`) neměnit – hráč její pravidla zná (viz Pravidla jsou zákon).
+  - (Stará verze `public/stara-verze.html` smazána 2026-11-30 – hráč se k ní nevrací; pravidla zná z nové hry.)
 - [ ] **6 – Platební terminál:** telefon ukáže částku → sken karty `K…` → PIN → „Platba schválena“ + účtenka.
   - ✅ **2026-11-27: terminál s PINem nejdřív ve hře na NB** (obchod i vzduch, `terminal.ts`): **PIN = 1111**
     (rozhodnutí rodiče, nahrazuje 1234 níže), zadává ho zákazník (rodič), PIN nic nestornuje. Telefon později.
@@ -300,6 +300,11 @@ Popis hry, zásady návrhu a technická rozhodnutí jsou v [README.md](README.md
 - 2026-11-17: Číslice z numerické klávesnice se zahazovaly při vypnutém NumLocku (přišlo „Insert“, „End“…)
   a numerické „+“ se měnilo na „1“ (české rozložení). Nově `keyFromEvent` bere numerickou klávesnici
   podle fyzické klávesy (`e.code`).
+
+- 2026-11-30: Předvolba u kanystru šla nastavit na víc než 5 L (všimnul si hráč-tester). Nově strop = volná
+  kapacita kanystru (`Predvolba.omez`, test v `pump.test.ts`). Hlášení „bargraf ukazuje plno“ chybou nebylo –
+  kanystr byl opravdu plný (nepřelito do auta); základ bargrafu se navíc při stisku pistole bere z aktuálního obsahu.
+  Kdyby plný kanystr hráče mátl: přidat nápovědu „nejdřív přelít“ (předvolba 0 → pistole se nespustí, bez vysvětlení).
 
 ## WISH
 - **Vlastní zboží z původních obalů** (nápad rodiče, 2026-11-28): hráč pípne čárový kód (EAN) na skutečném
@@ -542,3 +547,7 @@ Popis hry, zásady návrhu a technická rozhodnutí jsou v [README.md](README.md
   **Rozvrh nádrží** v `noveKolo`: auta jdou na rezervu postupně po směně, ne 2–3 naráz. Rodič přijal, že se
   občas sejdou dvě. Testy 87 ✅, nasazeno. NB po 30 snímcích/s hřeje méně, ale pořád.
   **WISH vlastní zboží z obalů:** EAN pípnutý čtečkou, emoji, 3–4 políčka v obchodě. Čtečka EAN-13 přečte celý.
+- 2026-11-30 (Claude): Hlas nasazen – 6 MP3 v `public/hlas/` (původně ležely ve `zvuk/`, hra je tam nehledala;
+  `vite preview` navíc servíroval starý `dist/`, takže na novém buildu hlas hrál až po pushi). `zvuk/` v `.gitignore`.
+  Opravena předvolba u kanystru (strop 5 L / volná kapacita). Smazány `gemini-*.js`, `gemini-*.md`, myšlenková mapa
+  a `public/stara-verze.html` (hráč ji spouštěl jako `file:` a mátla ho; zůstává v historii gitu); README upraveno.

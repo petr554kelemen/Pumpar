@@ -325,6 +325,8 @@ Hráč si **pípne svá autíčka do hry** (SPZ). Během směny jim **ubývá be
   za den, je jedno.
 - **Kanystr `LA888`** (2026-11-28, nutnost: velké auto se nevejde na vlečku, takže by při 0 nešlo natankovat).
   - U stojanu se pípne místo SPZ a natankuje se jako auto (nádrž 5 L, platí se jako benzín).
+  - U stojanu s kanystrem je **předvolba nejvýš tolik, kolik se do něj ještě vejde** (prázdný 5 L, s 2 L jen 3 L;
+    plný 0 – nejdřív přelít). Platí pro klávesnici i tlačítka (2026-11-30, všímavý hráč).
   - Na 🅿️ pak `LA888` a SPZ auta: přeleje se tolik, kolik se do nádrže vejde, zbytek zůstane v kanystru.
   - Kanystr je vidět nahoře na 🅿️. Na začátku každého kola je prázdný.
 - Starší uložená auta se na novou spotřebu převedou sama (`pumpar.auta.verze`).
