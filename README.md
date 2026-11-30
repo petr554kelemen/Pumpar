@@ -43,8 +43,8 @@ https://petr554kelemen.github.io/Pumpar/ – stará verze: `…/Pumpar/stara-ver
 - `public/stara-verze.html` – původní funkční verze (jeden soubor, čisté HTML/JS, bez Phaseru – stojan,
   obchod se 6 produkty, bankovky 15/20/25 teček). Zůstává hratelná, dokud ji nová verze nenahradí.
 - `public/` – soubory kopírované do buildu beze změny; `public/hlas/<klic>.mp3` = nahrané hlasové fráze.
-- `gemini-code-1794737833330.md`, `Myslenkova_mapa_gemini-code-1794737980748.txt` – původní plán
-  a myšlenková mapa (Gemini). Číselné kódy 1xx–4xx z nich jsou nahrazeny (viz Formát kódů).
+- `Myslenkova_mapa_gemini-code-1794737980748.txt` – původní myšlenková mapa (Gemini; původní plán `.md`
+  a první návrh `.js` smazány 2026-11-30, jsou v historii gitu). Číselné kódy 1xx–4xx z nich jsou nahrazeny (viz Formát kódů).
 - `hlas_test_vety.txt` – testovací věty pro výběr hlasu.
 - `CLAUDE.md`, `AGENTS.md`, `GEMINI.md` – pokyny pro AI asistenty (stejný obsah).
 
