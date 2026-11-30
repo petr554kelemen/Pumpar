@@ -14,3 +14,6 @@ desktop.ini
 .dropbox
 *conflicted copy*
 *konfliktní kopie*
+
+# Zdrojové nahrávky hlasu (WAV, pracovní materiál); do hry jdou jen MP3 z public/hlas/
+zvuk/
