@@ -23,6 +23,11 @@ export interface ZaznamProdeje extends ZaznamPlatby {
   druh: 'prodej';
   /** Kódy prodaného zboží (s opakováním). */
   zbozi: string[];
+  /**
+   * Obrázek a srdíčka každé položky v okamžiku prodeje (stejné pořadí jako `zbozi`): vlastní zboží může hráč
+   * smazat a listina ho musí dál ukazovat. Starší záznamy pole nemají → hledá se v katalogu.
+   */
+  popis?: { emoji: string; srdicka: number }[];
   /** Natankovaný benzín na účtu (setiny litru), pokud se platil spolu s nákupem. */
   benzin?: number;
   /** Benzín natankovaný aspoň do poloviny předvolby (platí za srdíčka). */

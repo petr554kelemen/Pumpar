@@ -8,7 +8,7 @@
 // Počty jsou návrh do dílny ✏️ – mění se jen v tabulce PRAVIDLA_BODU (a srdíčka zboží v katalogu).
 // Bez závislosti na Phaseru.
 
-import type { Zaznam } from './denik.ts';
+import type { Zaznam, ZaznamProdeje } from './denik.ts';
 import { najdiZbozi } from './katalog.ts';
 
 export const PRAVIDLA_BODU = {
@@ -42,9 +42,19 @@ export function srdickaZaTecky(tecky: number): number {
   return tecky > 0 ? Math.ceil(tecky / PRAVIDLA_BODU.teckyNaSrdicko) : 0;
 }
 
-/** Srdíčka za nákup v obchodě: zboží z katalogu + benzín (jen platný, tj. aspoň polovina předvolby). */
-export function srdickaZaNakup(zbozi: readonly string[], benzinTecky = 0, benzinPlatny = false): number {
-  const zaZbozi = zbozi.reduce((s, kod) => s + (najdiZbozi(kod)?.srdicka ?? 0), 0);
+/** Obrázek a srdíčka prodaných položek: ze záznamu (stav při prodeji), u starších záznamů z katalogu. */
+function popisProdeje(zbozi: readonly string[], popis?: ZaznamProdeje['popis']) {
+  return zbozi.map((kod, i) => popis?.[i] ?? najdiZbozi(kod));
+}
+
+/** Srdíčka za nákup v obchodě: zboží + benzín (jen platný, tj. aspoň polovina předvolby). */
+export function srdickaZaNakup(
+  zbozi: readonly string[],
+  benzinTecky = 0,
+  benzinPlatny = false,
+  popis?: ZaznamProdeje['popis'],
+): number {
+  const zaZbozi = popisProdeje(zbozi, popis).reduce((s, p) => s + (p?.srdicka ?? 0), 0);
   return zaZbozi + (benzinPlatny ? srdickaZaTecky(benzinTecky) : 0);
 }
 
@@ -87,7 +97,7 @@ export function radekZeZaznamu(z: Zaznam): RadekListiny {
       srdicka: srdickaZaTecky(z.tecky),
     };
   }
-  const co = [...(z.benzin ? ['⛽'] : []), ...z.zbozi.map((kod) => najdiZbozi(kod)?.emoji ?? '❓')];
+  const co = [...(z.benzin ? ['⛽'] : []), ...popisProdeje(z.zbozi, z.popis).map((p) => p?.emoji ?? '❓')];
   return {
     misto: 'obchod',
     co,
@@ -96,7 +106,7 @@ export function radekZeZaznamu(z: Zaznam): RadekListiny {
     zbytek,
     tecky: z.tecky,
     hvezdy,
-    srdicka: srdickaZaNakup(z.zbozi, z.benzinTecky ?? 0, z.benzinPlatny ?? false),
+    srdicka: srdickaZaNakup(z.zbozi, z.benzinTecky ?? 0, z.benzinPlatny ?? false, z.popis),
   };
 }
 

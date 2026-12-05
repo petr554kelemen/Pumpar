@@ -102,6 +102,10 @@ export class ScanTestScene extends Phaser.Scene {
         this.vysledek.add([kanystrIkona(this, 0, -40, 200), this.popisek(0, 130, `${kod} – kanystr`)]);
         beep.tick(500, 0.12);
         break;
+      case 'ean':
+        this.vysledek.add([this.emoji(0, -40, '🏷️', 160), this.popisek(0, 110, `${kod} – čárový kód z obalu`)]);
+        beep.tick(700, 0.1);
+        break;
       case 'rodic':
         this.vysledek.add([this.emoji(0, -40, '⚙️', 160), this.popisek(0, 110, kod)]);
         beep.tick(400, 0.08);

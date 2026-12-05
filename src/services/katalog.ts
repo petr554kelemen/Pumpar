@@ -3,6 +3,7 @@
 // Výrobky a ceny jsou návrh do dílny ✏️ (README → Pravidla jsou zákon). Bez závislosti na Phaseru.
 
 import { parseCode } from './codes.ts';
+import { naZbozi, vlastniZbozi } from './vlastniZbozi.ts';
 
 export interface Zbozi {
   kod: string;
@@ -30,9 +31,18 @@ export const ZBOZI: readonly Zbozi[] = [
 /** Útrata v košíku se drží do 30 teček (README → Rozsah do 30). */
 export const MAX_UTRATA = 30;
 
-export function najdiZbozi(kod: string): Zbozi | undefined {
+/** Zboží z katalogu (pevné, bez vlastního zboží hráče). */
+export function najdiZboziKatalogu(kod: string): Zbozi | undefined {
   const k = kod.trim().toUpperCase();
   return ZBOZI.find((z) => z.kod === k);
+}
+
+/** Zboží z katalogu, nebo vlastní zboží hráče (`vlastniZbozi.ts`) – podle kódu / EAN. */
+export function najdiZbozi(kod: string): Zbozi | undefined {
+  const z = najdiZboziKatalogu(kod);
+  if (z) return z;
+  const vlastni = vlastniZbozi().najdi(kod);
+  return vlastni ? naZbozi(vlastni) : undefined;
 }
 
 /** Útrata = součet cen zboží + případný benzín na účtu (tečky). */

@@ -64,6 +64,7 @@ export type CodeInfo =
   | { druh: 'auto'; kod: string; slabika: SpzSlabika; cislo: number; spz: string; majitel: CarOwner }
   | { druh: 'vlecka'; kod: string }
   | { druh: 'kanystr'; kod: string }
+  | { druh: 'ean'; kod: string }
   | { druh: 'rodic'; kod: string }
   | { druh: 'chyba'; kod: string };
 
@@ -80,6 +81,19 @@ export const KOD_VLECKY = 'LA999';
  * (přišel na to hráč). Stejný tvar jako vlečka (`LA` + 3 číslice).
  */
 export const KOD_KANYSTRU = 'LA888';
+
+/**
+ * Je to platný čárový kód z obalu (EAN-8, UPC-A nebo EAN-13 se správným kontrolním číslem)? Čtečka ho pošle
+ * celý, bez mezer (ověřeno 2026-11-28). Herní kódy mají 4 znaky, rodičovské `9xxx` také – s EAN se nepletou.
+ */
+export function jeEan(kod: string): boolean {
+  if (!/^\d+$/.test(kod) || ![8, 12, 13].includes(kod.length)) return false;
+  const cislice = [...kod].map(Number);
+  const kontrolni = cislice.pop() ?? 0;
+  // Zprava (od číslice vedle kontrolní) se střídají váhy 3 a 1.
+  const soucet = cislice.reduceRight((s, c, i) => s + c * ((cislice.length - 1 - i) % 2 === 0 ? 3 : 1), 0);
+  return (10 - (soucet % 10)) % 10 === kontrolni;
+}
 
 const CATEGORY_RE = /^([A-Z])(\d{3})$/;
 const SPZ_RE = /^([A-Z]{2})(\d{2})$/;
@@ -113,6 +127,7 @@ export function parseCode(raw: unknown): CodeInfo {
   if (ADMIN_RE.test(kod)) return { druh: 'rodic', kod };
   if (kod === KOD_VLECKY) return { druh: 'vlecka', kod };
   if (kod === KOD_KANYSTRU) return { druh: 'kanystr', kod };
+  if (jeEan(kod)) return { druh: 'ean', kod };
 
   const spz = parseSpz(kod);
   if (spz) return spz;
