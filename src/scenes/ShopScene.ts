@@ -8,7 +8,8 @@ import { ZBOZI, type Zbozi, najdiZbozi, utrata, vejdeSe } from '../services/kata
 import {
   POCET_MIST,
   type UlozeneZbozi,
-  jeKategorieVlastniho,
+  type KategorieVlastniho,
+  lzeZalozitZHernihoKodu,
   naZbozi,
   vlastniZbozi,
 } from '../services/vlastniZbozi.ts';
@@ -222,7 +223,7 @@ export class ShopScene extends Phaser.Scene {
    * Obchod zboží nezná → hráč ho zakládá sám (kategorie – jen u čárového kódu –, obrázek, cena). Jsou-li místa
    * plná, nejdřív vybere, které zboží se smaže. Nové zboží jde rovnou do košíku, jako by ho pípnul.
    */
-  private noveZbozi(kod: string, kategorie?: string): void {
+  private noveZbozi(kod: string, kategorie?: KategorieVlastniho): void {
     if (this.stav !== 'nakup') return;
     const volne = vlastniZbozi().volneMisto();
     const plna = volne === null ? vlastniZbozi().seznam() : undefined;
@@ -233,7 +234,7 @@ export class ShopScene extends Phaser.Scene {
     this.novy = new NoveZboziDialog(
       this,
       {
-        ...(kategorie && jeKategorieVlastniho(kategorie) ? { kategorie } : {}),
+        ...(kategorie ? { kategorie } : {}),
         ...(plna ? { plna } : {}),
         volneMisto: volne,
       },
@@ -276,8 +277,8 @@ export class ShopScene extends Phaser.Scene {
       case 'zbozi': {
         const z = najdiZbozi(info.kod);
         if (z) this.pridej(z);
-        // Neznámý herní kód zboží (např. visačka angličáka `A002`): hráč založí nové zboží.
-        else if (jeKategorieVlastniho(info.pismeno)) this.noveZbozi(info.kod, info.pismeno);
+        // Neznámá visačka angličáka (např. `A002`): hráč založí nové zboží.
+        else if (lzeZalozitZHernihoKodu(info.pismeno)) this.noveZbozi(info.kod, info.pismeno);
         else this.chyba(KOSIK.x, KOSIK.y); // zboží, které obchod nezná
         return;
       }

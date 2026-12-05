@@ -1,5 +1,5 @@
 // Vlastní zboží (WISH „Vlastní zboží z původních obalů“, nápad rodiče 2026-11-28): hráč pípne čárový kód (EAN)
-// skutečného obalu – nebo herní kód, který obchod nezná (např. visačka angličáka `A002`) – a sám založí nové
+// skutečného obalu – nebo visačku angličáka, kterou obchod nezná (např. `A002`) – a sám založí nové
 // zboží: vybere kategorii, obrázek (emoji z nabídky) a cenu. Zboží se uloží v prohlížeči (localStorage) a příště
 // ho pípnutí rovnou přidá do košíku. Obchod má jen několik prázdných míst (`POCET_MIST`); nové zboží
 // **nenahrazuje** stávající, až při plných místech hráč sám vybere, které smaže. Bez závislosti na Phaseru.
@@ -14,6 +14,14 @@ export const POCET_MIST = 4;
 export const KATEGORIE_VLASTNIHO = ['S', 'P', 'J', 'H', 'A'] as const satisfies readonly CategoryLetter[];
 export type KategorieVlastniho = (typeof KATEGORIE_VLASTNIHO)[number];
 
+/**
+ * Smí neznámý herní kód zboží založit nové zboží? Jen angličáci (kategorie A) – nemají vlastní čárový kód.
+ * Ostatní neznámé herní kódy (překlep, cizí štítek) jsou dál chyba ❌ (rozhodnutí rodiče 2026-12-05).
+ */
+export function lzeZalozitZHernihoKodu(pismeno: string): pismeno is 'A' {
+  return pismeno === 'A';
+}
+
 export function jeKategorieVlastniho(p: string): p is KategorieVlastniho {
   return (KATEGORIE_VLASTNIHO as readonly string[]).includes(p);
 }
@@ -24,7 +32,7 @@ export const NABIDKA_EMOJI: Readonly<Record<KategorieVlastniho, readonly string[
   P: ['🥤', '🧃', '🥛', '🍼', '☕', '🍵', '🧋', '🍹', '🥥', '💧'],
   J: ['🍎', '🍌', '🥕', '🍞', '🥨', '🧀', '🍕', '🍔', '🥪', '🍇', '🥐', '🍓'],
   H: ['🧸', '⚽', '🪀', '🎲', '🪁', '🧩', '🪆', '🎈', '🥁', '🛝', '🎺', '🪃'],
-  A: ['🚗', '🚕', '🚙', '🚓', '🚒', '🚑', '🚜', '🚌', '🏎️', '🛻', '🚚', '🚧'],
+  A: ['🚗', '🚕', '🚙', '🚓', '🚒', '🚑', '🚜', '🚌', '🏎️', '🛻', '🚚', '🚐'],
 };
 
 /**

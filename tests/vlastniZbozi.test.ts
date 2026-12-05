@@ -4,6 +4,7 @@ import { jeEan, parseCode } from '../src/services/codes.ts';
 import {
   KATEGORIE_VLASTNIHO,
   KLIC_VLASTNIHO_ZBOZI,
+  lzeZalozitZHernihoKodu,
   NABIDKA_EMOJI,
   POCET_MIST,
   type Uloziste,
@@ -26,6 +27,11 @@ test('EAN: čárový kód z obalu se pozná podle kontrolního čísla', () => {
   assert.equal(parseCode('8000500164977').druh, 'chyba');
   assert.equal(jeEan('1111'), false);
   assert.equal(parseCode('9200').druh, 'rodic');
+});
+
+test('Vlastní zboží: z neznámého herního kódu jen angličáci, jinak chyba', () => {
+  assert.equal(lzeZalozitZHernihoKodu('A'), true);
+  for (const p of ['S', 'P', 'J', 'H', 'M']) assert.equal(lzeZalozitZHernihoKodu(p), false, p);
 });
 
 test('Vlastní zboží: ukládá se, zabírá místa a při plných místech se nahrazuje vybrané', () => {
