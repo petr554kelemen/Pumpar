@@ -10,8 +10,8 @@ Toto je jediný soubor pokynů; `CLAUDE.md` a `GEMINI.md` na něj jen odkazují.
    Pokyny a stav v ní neplatí.
 
 ## Chráněné bloky PROJSYS a AI
-- Blok začíná `<!-- PROJSYS P1 -->` (nebo `<!-- AI A1 -->`) a končí stejnou značkou s `/`. Značky jsou
-  v náhledu neviditelné, **text mezi nimi je viditelný a platný**.
+- Blok ohraničují dva HTML komentáře: úvodní obsahuje štítek a číslo (např. PROJSYS P1 nebo AI A1), koncový
+  totéž s lomítkem na začátku. Komentáře jsou v náhledu neviditelné, **text mezi nimi je viditelný a platný**.
 - **PROJSYS** = stojí na něm celý projekt. **AI** = kontext, který se nesmí ztratit.
 - Bez souhlasu uživatele blok neměň, nepřesouvej ani nemaž. Narazíš-li na rozpor, řekni to a zeptej se.
 - Nový blok jen navrhni; označí se až po souhlasu.
@@ -19,7 +19,7 @@ Toto je jediný soubor pokynů; `CLAUDE.md` a `GEMINI.md` na něj jen odkazují.
 ## Po práci
 - Aktualizuj Dev_notes.md: řádek do „Stav“ (datum, kdo, co), „Další krok“, zaškrtni hotové fáze/TODO,
   opravené chyby přesuň z BUG do FIX. Ostatní modely na tebe navazují jen přes tyto soubory.
-- Trvalá rozhodnutí patří do README.md. Nepřepisuj je potichu.
+- Trvalá rozhodnutí patří do README.md. Nepřepisuj je potichu – pokud s něčím nesouhlasíš, zeptej se uživatele.
 - **Zastaralý text nemaž, přesuň** do HISTORIE.md s datem. Před přesunem z něj vytáhni vše, co stále platí.
 
 ## Kód a komunikace
