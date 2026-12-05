@@ -39,8 +39,10 @@ const VLASTNI = { x0: 137, y: 480, dx: 192, sirka: 182, vyska: 100 } as const;
  * se tedy vejde nejvýš 15 kusů = 2 řady (proto je košík nižší než dřív a vešla se řada vlastního zboží).
  */
 const KOSIK = { x: 425, y: 625, sirka: 790, vyska: 170 } as const;
-const POLOZKY = { x0: 135, y0: 577, dx: 56, dy: 58, vRade: 8 } as const;
-const UTRATA = { cisloX: 640, x0: 662, y0: 578, d: 19, r: 7, vRade: 10 } as const;
+const POLOZKY = { x0: 158, y0: 577, dx: 52, dy: 58, vRade: 8 } as const;
+const UTRATA = { cisloX: 618, x0: 640, y0: 578, d: 18, r: 7, vRade: 10 } as const;
+/** Sloupek 🛒 a 🗑️ vlevo v košíku. */
+const KOSIK_IKONY_X = 84;
 /** Terminál s PINem nad regálem (karty vpravo zůstávají klepnutelné). */
 const PIN_POZICE = { x: 425, y: 380 } as const;
 type Stav = 'nakup' | 'pin' | 'placeni' | 'novy';
@@ -96,11 +98,11 @@ export class ShopScene extends Phaser.Scene {
       .setStrokeStyle(4, 0x4a5563)
       .setName('kosik');
     this.kosikIkona = this.add
-      .text(70, KOSIK.y - 35, '🛒', { fontSize: '72px', padding: { x: 6, y: 10 } })
+      .text(KOSIK_IKONY_X, KOSIK.y - 35, '🛒', { fontSize: '72px', padding: { x: 6, y: 10 } })
       .setOrigin(0.5)
       .setName('kosik_ikona');
     const vysypat = this.add
-      .text(70, KOSIK.y + 42, '🗑️', { fontSize: '52px', backgroundColor: '#37404c', padding: { x: 10, y: 6 } })
+      .text(KOSIK_IKONY_X, KOSIK.y + 42, '🗑️', { fontSize: '52px', backgroundColor: '#37404c', padding: { x: 10, y: 6 } })
       .setOrigin(0.5)
       .setName('vysypat')
       .setInteractive({ useHandCursor: true });
