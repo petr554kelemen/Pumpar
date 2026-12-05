@@ -539,3 +539,26 @@ Doslovný text. Záznamy „Stav“ od 2026-11-28 zůstaly v Dev_notes.
 - 2026-11-27 (uživatel + Claude): **Výkon** – hráčův NB (Intel HD 500, Firefox/Linux, WebGL hardwarově) hřál a baterie
   100 → 20 % za 2 h. Hra omezena na 30 snímků/s (`fps: { limit: 30 }` v `main.ts`, výchozí bylo 60 i bez pohybu).
   Ověřit při příštím hraní spotřebu baterie; kdyby nestačilo → nekreslit, když se nic neděje.
+
+---
+
+# Splněné přání (přesunuto 2026-12-05)
+
+- **Vlastní zboží z původních obalů** (nápad rodiče, 2026-11-28): hráč pípne čárový kód (EAN) na skutečném
+  obalu (jogurt, sušenky …) a hra se zeptá, jestli je to nové zboží. Pak se vybere **regál/kategorie** a **cena**
+  v logice hry (tečky, ceny podobné zboží ze stejné kategorie, pod limitem košíku 30). Zboží se uloží (localStorage)
+  a příště pípnutí rovnou přidá do košíku.
+  - Zakládá **hráč sám**.
+  - Nové zboží **nenahrazuje** to stávající. Kdyby nahrazovalo, nové zboží za 4 tečky by například vytlačilo kávu.
+    Zboží může být víc, omezené je jen zobrazení. Obchod proto dostane **3–4 prázdná políčka** na vlastní zboží.
+    Až budou políčka plná, hráč sám smaže zboží, které nechce, a uvolněné políčko obsadí novým.
+  - Obrázek bude **emoji**. Hráč vybere kategorii podle `codes.ts`: S sladkosti, P pití, J jídlo, H hračky,
+    A autíčka. Hra mu pak nabídne několik **náhodných emoji z té kategorie** a hráč si jedno vybere.
+  - Malá autíčka jako zboží jsou „angličáky“ (kategorie A). Nesmí to být auta, která mají ve hře vizitku se SPZ,
+    na to dohlédne hráč sám. Angličák nemá vlastní čárový kód a nálepka by se na něj nevešla. Dostane proto
+    **visačku s herním kódem** jako ostatní zboží v obchodě (`A00x`, tisk visaček). Vlastní zboží tedy půjde
+    založit i z herního kódu, nejen z EAN.
+  - Fotku kamerou nedělat kvůli výkonu slabého NB. Procesor hřeje, po omezení na 30 snímků/s méně, ale pořád.
+  - ✅ **Čtečka EAN-13 přečte celý** (ověřeno 2026-11-28: TicTac `8 000500 164976` → `8000500164976`, bez mezer).
+    Herní kódy mají 4 znaky (`codes.ts`), takže 13 číslic se od nich spolehlivě pozná. Dnes takový kód skončí
+    jako `chyba`, tedy jako neznámý kód.

@@ -32,11 +32,13 @@ se nemění, nepřesouvají ani nemažou – pravidla v [AGENTS.md](AGENTS.md). 
 
 <!-- PROJSYS P5 -->
 - **P5 · Tvar kódů** (závisí na něm vytištěné štítky): herní kód = písmeno kategorie + 3 číslice, bez diakritiky,
-  bez X, Y, Z; SPZ = slabika + 2 číslice; `9xxx` = rodičovské povely. Seznam kategorií sem nepatří (dílna ✏️).
+  bez X, Y, Z; SPZ = slabika + 2 číslice; `9xxx` = rodičovské povely; čárový kód z obalu (EAN-8, UPC-A, EAN-13 se
+  správným kontrolním číslem) = `ean`. Seznam kategorií sem nepatří (dílna ✏️).
 <!-- /PROJSYS P5 -->
 
 <!-- PROJSYS P6 -->
-- **P6 · Uložená data v prohlížeči:** klíče `pumpar.denik`, `pumpar.auta`, `pumpar.auta.verze`, `pumpar.kanystr`.
+- **P6 · Uložená data v prohlížeči:** klíče `pumpar.denik`, `pumpar.auta`, `pumpar.auta.verze`, `pumpar.kanystr`,
+  `pumpar.vlastniZbozi`.
   Přejmenování nebo změna tvaru bez převodu smaže hráči data.
 <!-- /PROJSYS P6 -->
 
@@ -377,6 +379,15 @@ Hráč nečte, ale slyšené slovo umí rozdělit na slabiky → slabiku se nau�
   pak hráč zvolí kartu. Benzín je v košíku modrými tečkami. Platit lze klepnutím i pípnutím.
 - **Každé pravidlo bodů projít otázkou „jak to hráč obejde?“** (např. „crknutí“ benzínu kvůli bodu).
 - **Herní PIN nesmí být shodný se skutečným** – ukládá se v prohlížeči nechráněně.
+
+## Vlastní zboží z obalů 🏷️ (dílna ✏️, zatím jen ve větvi `vlastni-zbozi`)
+- Hráč v obchodě pípne **čárový kód z obalu** nebo neznámou visačku **angličáka** (`A…`) a založí zboží sám:
+  kategorie (jen u obalu; obrázek + písmeno S, P, J, H, A) → obrázek (6 náhodných emoji, 🔄 jiné) → cena tečkami.
+  Ostatní neznámé herní kódy jsou dál ❌. Nové zboží jde rovnou do košíku; příště stačí pípnout.
+- Ceny nabízené podle kategorie (od 2 do 12 teček), srdíčka rostou rychleji než cena (`vlastniZbozi.ts`).
+- **4 místa** pod regálem (košík je kvůli nim nižší). Nové zboží nenahrazuje stávající; při plných místech hráč
+  sám vybere, které smaže. Smazat lze i 🗑️ na místě s potvrzením ✅ / ↩️.
+- Deník ukládá obrázek a srdíčka při prodeji, takže smazané zboží z listiny nezmizí.
 
 ## Dofukování kol 🛞 (prototyp, dílna ✏️)
 - Auto shora jako plánek, kola z boku; splasklé má dole plošku. Náhodně 1–4 splasklá, hráč kola vybírá a platí.

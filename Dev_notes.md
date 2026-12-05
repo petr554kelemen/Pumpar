@@ -12,6 +12,11 @@ starší záznamy v [HISTORIE.md](HISTORIE.md) (nečíst celé, jen hledat).
 - Ve „Stav“ zůstávají poslední sezení (asi 5 záznamů). Starší a zastaralý text **nemaž, přesuň** do HISTORIE.md.
 
 ## Další krok
+- **Vlastní zboží (větev `vlastni-zbozi`, nenasazeno):** rodič vyzkouší (`npm run dev` na této větvi) → dílna ✏️
+  s hráčem (nový vzhled obchodu) → teprve pak sloučit do `main` (= nasazení). Na NB hráče ve Firefoxu
+  zkontrolovat novější emoji 🛝 🪃 🪆 🧋 🪁 🪀. Nezkoušeno: nové zboží s benzínem v košíku.
+  Drobnosti: čárový kód mimo obchod se tiše ignoruje (na 🅿️ dřív chybové pípnutí); tečky útraty v košíku
+  lehce přečnívají vpravo (bylo už dřív).
 - **Vyzkoušet s hráčem:** kanystr `LA888` a auta na rezervě (stíhá je? vlečka, nebo kanystr, když se sejdou dvě?),
   výsledková listina 🏆 + PIN, výběr karet v bance, benzín placený v obchodě.
 - **Ukázat v dílně ✏️** (prototypy, ne schválená pravidla): auta se spotřebou, banka (karty se aktivují tam),
@@ -126,24 +131,6 @@ Pořadí: 1 a 4 souběžně → 3.
   - 🍩 donut – 3 druhy, 3 / 4 / 5. Drahá hračka 15–18 (téměř vyprázdní největší kartu).
   - Pozor: bez čtení (velikosti a druhy musí být poznat obrázkem, běžné emoji nestačí), jedno políčko / štítek
     na výrobek a výběr až po klepnutí nebo pípnutí, nic za 1 tečku.
-- **Vlastní zboží z původních obalů** (nápad rodiče, 2026-11-28): hráč pípne čárový kód (EAN) na skutečném
-  obalu (jogurt, sušenky …) a hra se zeptá, jestli je to nové zboží. Pak se vybere **regál/kategorie** a **cena**
-  v logice hry (tečky, ceny podobné zboží ze stejné kategorie, pod limitem košíku 30). Zboží se uloží (localStorage)
-  a příště pípnutí rovnou přidá do košíku.
-  - Zakládá **hráč sám**.
-  - Nové zboží **nenahrazuje** to stávající. Kdyby nahrazovalo, nové zboží za 4 tečky by například vytlačilo kávu.
-    Zboží může být víc, omezené je jen zobrazení. Obchod proto dostane **3–4 prázdná políčka** na vlastní zboží.
-    Až budou políčka plná, hráč sám smaže zboží, které nechce, a uvolněné políčko obsadí novým.
-  - Obrázek bude **emoji**. Hráč vybere kategorii podle `codes.ts`: S sladkosti, P pití, J jídlo, H hračky,
-    A autíčka. Hra mu pak nabídne několik **náhodných emoji z té kategorie** a hráč si jedno vybere.
-  - Malá autíčka jako zboží jsou „angličáky“ (kategorie A). Nesmí to být auta, která mají ve hře vizitku se SPZ,
-    na to dohlédne hráč sám. Angličák nemá vlastní čárový kód a nálepka by se na něj nevešla. Dostane proto
-    **visačku s herním kódem** jako ostatní zboží v obchodě (`A00x`, tisk visaček). Vlastní zboží tedy půjde
-    založit i z herního kódu, nejen z EAN.
-  - Fotku kamerou nedělat kvůli výkonu slabého NB. Procesor hřeje, po omezení na 30 snímků/s méně, ale pořád.
-  - ✅ **Čtečka EAN-13 přečte celý** (ověřeno 2026-11-28: TicTac `8 000500 164976` → `8000500164976`, bez mezer).
-    Herní kódy mají 4 znaky (`codes.ts`), takže 13 číslic se od nich spolehlivě pozná. Dnes takový kód skončí
-    jako `chyba`, tedy jako neznámý kód.
 - **Výsledky po osobách LA / KE** (odloženo 2026-11-27 – zatím jedna společná listina; původní podrobný návrh v HISTORIE.md): body podle toho, kdo
   obsluhoval, vlastní služební karty, přidělování role benzináře hráčem (HISTORIE.md → Výsledky obsluhy).
 - **Infografika dne** (nápad rodiče, 2026-11-22; finanční gramotnost): v uzávěrce malý obrázkový přehled,
@@ -186,3 +173,6 @@ Pořadí: 1 a 4 souběžně → 3.
 - 2026-12-05 (uživatel + Claude): Mezipaměť Vite mimo Dropbox (FIX). Zpětná vazba: hra běží, hráče baví části,
   kde hra mluví. **Úklid dokumentace:** sekce „🔒 Základy“ v README (bloky PROJSYS / AI), starší text do
   HISTORIE.md, platná rozhodnutí z plánu do README, pokyny jen v AGENTS.md (CLAUDE.md a GEMINI.md na něj odkazují).
+- 2026-12-05 (uživatel + Claude): **Vlastní zboží** (větev `vlastni-zbozi`): EAN a angličáci, dialog, 4 místa,
+  nahrazení při plnu, mazání; opravena listina po smazání zboží. 94/94 testů, ověřeno v headless Chrome.
+  Přání přesunuto do HISTORIE.md, popis v README. Bloky P5 a P6 doplněny se souhlasem uživatele.
