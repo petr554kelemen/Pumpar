@@ -6,6 +6,82 @@ Nápady na rozšíření pochází od samotného hráče – hra má být jednod
 Tento soubor popisuje **co hra je a jak je navržena**. Průběh práce, plán, TODO a chyby
 jsou v [Dev_notes.md](Dev_notes.md).
 
+## 🔒 Základy
+Bloky **PROJSYS** (stojí na nich celý projekt) a **AI** (kontext, který se nesmí ztratit). Bez souhlasu uživatele
+se nemění, nepřesouvají ani nemažou – pravidla v [AGENTS.md](AGENTS.md). Podrobnosti jsou v dalších sekcích.
+
+<!-- PROJSYS P1 -->
+- **P1 · Před commitem** projde `npm run typecheck` a `npm test`. Kódování výhradně UTF-8, konce řádků LF;
+  nastavení z jiných projektů (CP1250) se nepřebírá.
+<!-- /PROJSYS P1 -->
+
+<!-- PROJSYS P2 -->
+- **P2 · Kostra kódu:** služby (`src/services/`) nevolají Phaser, scény nevolají přímo hardware, spolu mluví přes
+  sběrnici událostí. TypeScript `strict` + `erasableSyntaxOnly` (žádné `enum`, `namespace` ani vlastnosti
+  v parametrech konstruktoru), importy s příponou `.ts`.
+<!-- /PROJSYS P2 -->
+
+<!-- PROJSYS P3 -->
+- **P3 · Pevná plocha 1280 × 720** (FIT), hra není responzivní. Cíl je notebook.
+<!-- /PROJSYS P3 -->
+
+<!-- PROJSYS P4 -->
+- **P4 · Nasazení:** push do `main` hru nasadí na GitHub Pages; ruční spuštění nasazení jen z `main`.
+  `node_modules/` a `dist/` jsou vyřazené z Dropboxu, mezipaměť Vite leží mimo Dropbox (`vite.config.ts`).
+<!-- /PROJSYS P4 -->
+
+<!-- PROJSYS P5 -->
+- **P5 · Tvar kódů** (závisí na něm vytištěné štítky): herní kód = písmeno kategorie + 3 číslice, bez diakritiky,
+  bez X, Y, Z; SPZ = slabika + 2 číslice; `9xxx` = rodičovské povely. Seznam kategorií sem nepatří (dílna ✏️).
+<!-- /PROJSYS P5 -->
+
+<!-- PROJSYS P6 -->
+- **P6 · Uložená data v prohlížeči:** klíče `pumpar.denik`, `pumpar.auta`, `pumpar.auta.verze`, `pumpar.kanystr`.
+  Přejmenování nebo změna tvaru bez převodu smaže hráči data.
+<!-- /PROJSYS P6 -->
+
+<!-- PROJSYS P7 -->
+- **P7 · Repozitář je veřejný:** žádné osobní údaje o hráči a rodině, ani původ slabik SPZ.
+<!-- /PROJSYS P7 -->
+
+<!-- PROJSYS P8 -->
+- **P8 · Jeden soubor pokynů:** `AGENTS.md`. `CLAUDE.md` a `GEMINI.md` na něj jen odkazují.
+<!-- /PROJSYS P8 -->
+
+<!-- AI A1 -->
+- **A1 · Hráč** (stav 2026-12): pět let, **nečte**, jednou nastavená pravidla striktně drží, logika mu jde.
+  Úrovně s číslicemi a slovy jsou možný další růst.
+<!-- /AI A1 -->
+
+<!-- AI A2 -->
+- **A2 · Pravidla jsou zákon:** nic provizorního před hráčem ve hře; nové pravidlo vzniká v dílně ✏️ a platí až
+  po „orazítkování“ ✅; měnitelnost musí být v pravidlech od začátku; nápad nejdřív nanečisto.
+<!-- /AI A2 -->
+
+<!-- AI A3 -->
+- **A3 · Bez textu:** text není nikdy jediný nositel informace. ❌ = chyba (neznámý kód, špatná karta, málo peněz,
+  plný košík); druhé pípnutí už aktivní karty a 0 ⭐ jsou bez ❌. Slova hráče: **benzínka, benzinář, vlečka**.
+<!-- /AI A3 -->
+
+<!-- AI A4 -->
+- **A4 · Finanční gramotnost:** karta není bezedná, drží zůstatek celý herní den. V obchodě se platí jednou kartou
+  (největší má 20), u vzduchu lze doplatit další. Limit košíku je 30. Hra neobchází peníze (doplňování, dluh).
+<!-- /AI A4 -->
+
+<!-- AI A5 -->
+- **A5 · Žádné *zboží* za 1 tečku** (šly by levně sbírat hvězdy). Kontrola kola a 1 litr benzínu za 1 tečku
+  jsou záměr – stojí na nich nejvyšší odměna.
+<!-- /AI A5 -->
+
+<!-- AI A6 -->
+- **A6 · Hlas jen tam, kde je to fajn:** žádné pokyny, nikdy nepočítá za hráče.
+<!-- /AI A6 -->
+
+<!-- AI A7 -->
+- **A7 · Cílový notebook je slabý** (Intel HD 500, Linux, **Firefox**): hra běží na 30 snímků/s, hlídat výkon.
+  Zkoušky na vývojovém PC běží v Chrome → zobrazení (i nové emoji) ověřit na notebooku hráče.
+<!-- /AI A7 -->
+
 ## Spuštění (vývoj na Windows)
 ```
 npm install        # jednou po naklonování
@@ -42,7 +118,8 @@ https://petr554kelemen.github.io/Pumpar/.
 - `karty.html`, `src/tisk/karty.ts` – štítky na staré platební karty (sada karet s tečkami + služební karta).
 - `public/` – soubory kopírované do buildu beze změny; `public/hlas/<klic>.mp3` = nahrané hlasové fráze.
 - `hlas_test_vety.txt` – testovací věty pro výběr hlasu.
-- `CLAUDE.md`, `AGENTS.md`, `GEMINI.md` – pokyny pro AI asistenty (stejný obsah).
+- `AGENTS.md` – pokyny pro AI asistenty (`CLAUDE.md` a `GEMINI.md` na něj odkazují).
+- `HISTORIE.md` – starší záznamy, nejsou to pokyny.
 
 ## Pracovní dohody
 - **Před commitem musí projít `npm run typecheck` a `npm test`.** Panel Problems ve VS Code má být čistý.
@@ -119,7 +196,7 @@ Předškolák (5 let) se základními znalostmi počtů, bez čtenářských dov
    slova je nejtěžší.)
 
 ## Technické řešení
-- **Hra běží na notebooku hráče s Linuxem** (Chrome/Chromium) – **jen hraní**, otevírá se z GitHub Pages
+- **Hra běží na notebooku hráče s Linuxem** (Firefox) – **jen hraní**, otevírá se z GitHub Pages
   (záložka/zástupce na ploše). Na NB se nic neklonuje ani nevyvíjí.
 - **Hra není responzivní.** Pevná plocha 1280 × 720, Phaser ji zmenší/zvětší na okno (FIT) – cíl je notebook.
   Telefon hru nezobrazuje: má **vlastní jednoduché stránky na výšku** (čtečka kódů – fáze 3, terminál – fáze 6).
@@ -130,7 +207,7 @@ Předškolák (5 let) se základními znalostmi počtů, bez čtenářských dov
   jen „odmazatelná“ syntaxe (`erasableSyntaxOnly` – bez `enum`/`namespace`), importy s příponou `.ts`.
   Kontrolu dělá `tsc` (`npm run typecheck`, i součást `npm run build` → chyba typů zastaví nasazení).
 - **Engine: Phaser 4** (+ Vite, obojí lokálně v projektu). Původně plánován Phaser 3; při zakládání
-  (2026-11-16) byla aktuální stabilní 4.2.1 → zvolen Phaser 4. Stará HTML verze se převede do Phaser scén.
+  (2026-11-16) byla aktuální stabilní 4.2.1 → zvolen Phaser 4.
 - **Node.js LTS** (v26). `node_modules/` a `dist/` jsou vyřazené ze synchronizace Dropboxu
   (`Set-Content -Path <slozka> -Stream com.dropbox.ignored -Value 1`) – po smazání složky nastavit znovu.
 - **Telefon = vzdálená čtečka a platební terminál.** K dispozici Android i iPhone.
@@ -148,14 +225,16 @@ Předškolák (5 let) se základními znalostmi počtů, bez čtenářských dov
 
 ## Architektura
 ```
-Phaser scény (to, co je vidět): Stojan │ Příprava směny │ Obchod/Pokladna │ Minihry
-        ▲ události (sběrnice): "scan" {code}, "paid" {amount}, …
-Služby – čisté JS bez závislosti na Phaseru:
-  catalog   – kód → produkt (jediný zdroj pravdy; z něj obchod i tiskové štítky)
-  wallet    – zůstatek hotovosti a karty (localStorage)
-  scanInput – sjednocený vstup kódů: klávesnice/USB čtečka, kamera, telefon
-  phoneLink – PeerJS spojení s telefonem
-  voice     – přehrávání hlasových frází
+Phaser scény (to, co je vidět): zámek │ banka │ stojan │ parkoviště │ vzduch │ obchod │ listina
+        ▲ události (sběrnice): 'scan' {kod, info}, 'psani' {text}
+Služby – TypeScript bez závislosti na Phaseru (src/services/):
+  codes, scanInput – rozpoznání a vstup kódů (klávesnice / čtečka; později kamera, telefon)
+  katalog          – kód → zboží a cena
+  penezenka, ucet  – karty a zůstatky, nezaplacený benzín
+  denik, vysledky  – záznam plateb, výsledková listina
+  pump, air, lock, den, auta – stojan, vzduch, zámek, herní den, auta
+  voice, beep      – hlas a zvuky
+  phoneLink        – (plán) PeerJS spojení s telefonem
 ```
 Pravidlo: služby nevolají Phaser, scény nevolají přímo hardware. Vše přes sběrnici událostí.
 
@@ -220,7 +299,8 @@ Hráč nečte, ale slyšené slovo umí rozdělit na slabiky → slabiku se nau�
 - **Peněžní karty se zůstatkem** (rozhodnutí 2026-11-22, nahrazuje „karty s pevnou hodnotou `Bxxx`“ z 2026-11-18):
   **každá karta má vlastní kód** `K001`–`K007` a počáteční hodnotu (`K001` = 20, `K002`–`K003` = 15,
   `K004`–`K007` = 10; tabulka v `penezenka.ts`). **Zůstatek se drží po celý herní den**, nový den = karty zase plné.
-  Na štítku **jen QR** (+ drobný kód pro rodiče) – **hodnotu hráč pozná podle barvy karty**. Nákup se platí
+  Na štítku je jen kód (od 2026-11-26 Code128, viz tabulka; `karty.html` s QR jako záloha) –
+  **hodnotu hráč pozná podle barvy karty**. Nákup se platí
   jednou kartou; na kterou zůstatek nestačí, ta je odmítnuta ❌. Přečerpání zatím ne (nápad rodiče).
   **Proč (cíl rodiče):** hráč se má naučit, že **platební karta není bezedná peněženka** – ani při skutečném
   nákupu. Během jedné hry (herního dne) si hlídá, kolik si ještě může dovolit – zůstatky vidí na kartách
@@ -284,6 +364,25 @@ Hráč nečte, ale slyšené slovo umí rozdělit na slabiky → slabiku se nau�
     stříhání papíru hráč doma, stříhání zalaminované fólie (tuhá) zkusí hráč, jinak rodič,
   - stránka **`tisk.html`** (na webu `…/Pumpar/tisk.html`) – zatím technický test velikostí kódů.
 - **Termoštítky nelaminovat za tepla** (zčernají). Laminuje se jen laserový tisk.
+
+## Benzínka, stojan a obchod
+- **Zámek:** na začátku volba 🧑‍🔧 obsluha (odemkne kódem `1111` nebo služební kartou `K000` kdykoli) / 🚗 zákazník
+  (kód nemá, čeká na otevírací dobu podle ručičkových hodin; před ní 3 pípnutí jako časové znamení). Jeden zámek
+  pro všechno (stojan, vzduch, obchod); 🔒 v navigaci zavírá a končí den.
+- **Herní den:** hlášení 2 minuty před koncem směny, pak konec dne; ☀️ = nový den.
+- **Stojan:** předvolba (klávesnice, 5 / 10 / 15 L, 🎲), tankování rychle ⬆️ / pomalu ⬇️. Bargraf plnění: do poloviny
+  oranžový, od poloviny zelený (od ní platí bod), přetečení červené. Režim s obchodem: předvolby „🛒“, po tankování
+  „Jít platit“; benzín jde platit od 0,80 L do 20 teček (největší karta).
+- **Obchod:** nejdřív zboží (klepnutí / pípnutí), útrata roste číslem i tečkami, klepnutím v košíku se zboží vrací;
+  pak hráč zvolí kartu. Benzín je v košíku modrými tečkami. Platit lze klepnutím i pípnutím.
+- **Každé pravidlo bodů projít otázkou „jak to hráč obejde?“** (např. „crknutí“ benzínu kvůli bodu).
+- **Herní PIN nesmí být shodný se skutečným** – ukládá se v prohlížeči nechráněně.
+
+## Dofukování kol 🛞 (prototyp, dílna ✏️)
+- Auto shora jako plánek, kola z boku; splasklé má dole plošku. Náhodně 1–4 splasklá, hráč kola vybírá a platí.
+- Cena podle barvy disku: 🔵 2, 🔴 3, 🟢 5 teček; na jedné nápravě stejná barva. Kontrola plného kola 1 tečka.
+  Nápověda cen je vždy zapnutá. Občas (asi 35 % aut) je za autem vozík s další nápravou.
+- S prázdným kolem se nejezdí (❗); doplatit lze další kartou.
 
 ## Výsledková listina 🏆 (2026-11-27)
 **Jedna společná listina za herní den** – žádné dělení na LA / KE (hráč a rodič hrají spolu: rodič je zákazník
