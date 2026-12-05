@@ -12,11 +12,9 @@ starší záznamy v [HISTORIE.md](HISTORIE.md) (nečíst celé, jen hledat).
 - Ve „Stav“ zůstávají poslední sezení (asi 5 záznamů). Starší a zastaralý text **nemaž, přesuň** do HISTORIE.md.
 
 ## Další krok
-- **Vlastní zboží (větev `vlastni-zbozi`, nenasazeno):** rodič vyzkouší (`npm run dev` na této větvi) → dílna ✏️
-  s hráčem (nový vzhled obchodu) → teprve pak sloučit do `main` (= nasazení). Na NB hráče ve Firefoxu
-  zkontrolovat novější emoji 🛝 🪃 🪆 🧋 🪁 🪀. Nezkoušeno: nové zboží s benzínem v košíku.
-  Drobnosti: čárový kód mimo obchod se tiše ignoruje (na 🅿️ dřív chybové pípnutí); tečky útraty v košíku
-  lehce přečnívají vpravo (bylo už dřív).
+- **Vlastní zboží (nasazeno 2026-12-05):** projít v dílně ✏️ s hráčem (i nový vzhled obchodu). Na NB hráče ve
+  Firefoxu zkontrolovat novější emoji 🛝 🪃 🪆 🧋 🪁 🪀.
+  Drobnost: čárový kód mimo obchod se tiše ignoruje (na 🅿️ dřív chybové pípnutí).
 - **Vyzkoušet s hráčem:** kanystr `LA888` a auta na rezervě (stíhá je? vlečka, nebo kanystr, když se sejdou dvě?),
   výsledková listina 🏆 + PIN, výběr karet v bance, benzín placený v obchodě.
 - **Ukázat v dílně ✏️** (prototypy, ne schválená pravidla): auta se spotřebou, banka (karty se aktivují tam),
@@ -176,3 +174,5 @@ Pořadí: 1 a 4 souběžně → 3.
 - 2026-12-05 (uživatel + Claude): **Vlastní zboží** (větev `vlastni-zbozi`): EAN a angličáci, dialog, 4 místa,
   nahrazení při plnu, mazání; opravena listina po smazání zboží. 94/94 testů, ověřeno v headless Chrome.
   Přání přesunuto do HISTORIE.md, popis v README. Bloky P5 a P6 doplněny se souhlasem uživatele.
+- 2026-12-05 (uživatel + Claude): Rodič vlastní zboží vyzkoušel (funguje) → sloučeno do `main` a nasazeno.
+  Obchod: tečky útraty a 🗑️ už nepřečnívají košík. Ověřeno v headless Chrome i nové zboží s benzínem v košíku.

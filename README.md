@@ -380,7 +380,7 @@ Hráč nečte, ale slyšené slovo umí rozdělit na slabiky → slabiku se nau�
 - **Každé pravidlo bodů projít otázkou „jak to hráč obejde?“** (např. „crknutí“ benzínu kvůli bodu).
 - **Herní PIN nesmí být shodný se skutečným** – ukládá se v prohlížeči nechráněně.
 
-## Vlastní zboží z obalů 🏷️ (dílna ✏️, zatím jen ve větvi `vlastni-zbozi`)
+## Vlastní zboží z obalů 🏷️ (dílna ✏️, nasazeno 2026-12-05)
 - Hráč v obchodě pípne **čárový kód z obalu** nebo neznámou visačku **angličáka** (`A…`) a založí zboží sám:
   kategorie (jen u obalu; obrázek + písmeno S, P, J, H, A) → obrázek (6 náhodných emoji, 🔄 jiné) → cena tečkami.
   Ostatní neznámé herní kódy jsou dál ❌. Nové zboží jde rovnou do košíku; příště stačí pípnout.
