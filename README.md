@@ -27,7 +27,9 @@ se nemění, nepřesouvají ani nemažou – pravidla v [AGENTS.md](AGENTS.md). 
 
 <!-- PROJSYS P4 -->
 - **P4 · Nasazení:** push do `main` hru nasadí na GitHub Pages; ruční spuštění nasazení jen z `main`.
-  `node_modules/` a `dist/` jsou vyřazené z Dropboxu, mezipaměť Vite leží mimo Dropbox (`vite.config.ts`).
+  Projekt **neleží v Dropboxu** (`AIWorkspace\projekty\Pumpar`); mezi PC se synchronizuje **jen přes GitHub**
+  (na začátku práce `git pull`, na konci commit + `git push`). Mezipaměť Vite je v dočasné složce systému
+  (`vite.config.ts`). Zdrojové nahrávky hlasu nejsou v gitu, leží v `Dropbox\Weby\Pumpar-zvuk` (README → Hlas).
 <!-- /PROJSYS P4 -->
 
 <!-- PROJSYS P5 -->
@@ -86,6 +88,7 @@ se nemění, nepřesouvají ani nemažou – pravidla v [AGENTS.md](AGENTS.md). 
 
 ## Spuštění (vývoj na Windows)
 ```
+git pull           # vždy na začátku práce (synchronizace mezi PC jen přes GitHub)
 npm install        # jednou po naklonování
 npm run dev        # vývojový server s automatickým obnovováním (http://localhost:5173)
 npm run typecheck  # kontrola typů (TypeScript) – totéž hlásí VS Code v panelu Problems
@@ -202,16 +205,16 @@ Předškolák (5 let) se základními znalostmi počtů, bez čtenářských dov
   (záložka/zástupce na ploše). Na NB se nic neklonuje ani nevyvíjí.
 - **Hra není responzivní.** Pevná plocha 1280 × 720, Phaser ji zmenší/zvětší na okno (FIT) – cíl je notebook.
   Telefon hru nezobrazuje: má **vlastní jednoduché stránky na výšku** (čtečka kódů – fáze 3, terminál – fáze 6).
-- **Vývoj probíhá výhradně na Windows notebooku** (tato složka, VS Code).
-- **Stolní PC (Windows)** – je na něm Balabolka s českým hlasem; slouží jen k případnému generování zvuků
-  (soubory se do projektu dostanou přes Dropbox), nevyvíjí se na něm.
+- **Vývoj probíhá na Windows ve VS Code** (složka `AIWorkspace\projekty\Pumpar`, mimo Dropbox). Na každém
+  vývojovém PC je projekt naklonovaný z GitHubu; jiná synchronizace kódu není.
+- **Stolní PC (Windows)** – slouží jen k případnému generování zvuků, nevyvíjí se na něm. Nahrávky ukládá do
+  `Dropbox\Weby\Pumpar-zvuk`; do hry se hotové MP3 dostanou zkopírováním do `public/hlas/` a commitem (README → Hlas).
 - **Jazyk: TypeScript** (od 2026-11-16; původní jednosouborová hra byla v JS). TypeScript 7, režim `strict`,
   jen „odmazatelná“ syntaxe (`erasableSyntaxOnly` – bez `enum`/`namespace`), importy s příponou `.ts`.
   Kontrolu dělá `tsc` (`npm run typecheck`, i součást `npm run build` → chyba typů zastaví nasazení).
 - **Engine: Phaser 4** (+ Vite, obojí lokálně v projektu). Původně plánován Phaser 3; při zakládání
   (2026-11-16) byla aktuální stabilní 4.2.1 → zvolen Phaser 4.
-- **Node.js LTS** (v26). `node_modules/` a `dist/` jsou vyřazené ze synchronizace Dropboxu
-  (`Set-Content -Path <slozka> -Stream com.dropbox.ignored -Value 1`) – po smazání složky nastavit znovu.
+- **Node.js LTS** (v26). `node_modules/` a `dist/` nejsou v gitu (`npm install` po naklonování).
 - **Telefon = vzdálená čtečka a platební terminál.** K dispozici Android i iPhone.
   - Skenování kamerou na obou (Android: `BarcodeDetector`, iPhone/záloha: ZXing).
   - NFC nálepky (NTAG, Web NFC) jsou k dispozici, ale odloženy – později bonus jen pro Android.
@@ -474,6 +477,9 @@ Rozhodnutí 2026-11-27 (nahrazuje původní návrh „hlasové pokyny, písmena 
   uložit jako UTF-8 **s BOM**, jinak PowerShell 5.1 pokazí diakritiku) – všechny fráze do jednoho WAV s pauzami,
   v GoldWave normalizovat celé, pak nastříhat (krátký fade 5–10 ms) a uložit MP3 mono 64 kb/s.
   Nová fráze = řádek do `FRAZE` + soubor.
+- **Kde leží nahrávky:** pracovní WAV a MP3 před nasazením jsou **mimo repozitář** ve složce
+  `Dropbox\Weby\Pumpar-zvuk` (dostupná na všech PC, i na stolním). Do hry jde jen hotové MP3 zkopírované do
+  `public/hlas/<klic>.mp3` → commit + push. Složka `zvuk/` v projektu se už nepoužívá (zůstává v `.gitignore`).
 - Zkušenosti z výběru hlasu (pro případnou hádanku písmen): písmena se hlasu zadávají **názvem** („em“, „bé“,
   „chá“), samotné písmeno zní ztlumeně → fráze typu „Em. M jako myčka.“; Jakub: SSML
   `<prosody rate="-35%" volume="+60%" pitch="+10%"><emphasis level="strong">bé!</emphasis></prosody>`.

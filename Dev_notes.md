@@ -155,15 +155,6 @@ Pořadí: 1 a 4 souběžně → 3.
   100 teček na kartách je na kolo málo.
 
 ## Stav
-- 2026-11-28 (uživatel + Claude): **Kanystr `LA888`** – z WISH do hry, protože je to nutnost: velké auto se nevejde
-  na vlečku, takže při 0 nešlo natankovat (přišel na to hráč).
-  - U stojanu se kanystr natankuje (5 L, platí se), na 🅿️ se pak `LA888` + SPZ přelije do auta s animací.
-  - Kanystr je nakreslený (`kanystrIkona.ts`, emoji 🧴 vypadalo jako krém).
-  **Spotřeba** = podíl nádrže za směnu (½ / ¾ / 1¼), protože LA-01 za celou hru na rezervu nedojelo. Stará auta se
-  převedou sama (`pumpar.auta.verze`).
-  **Rozvrh nádrží** v `noveKolo`: auta jdou na rezervu postupně po směně, ne 2–3 naráz. Rodič přijal, že se
-  občas sejdou dvě. Testy 87 ✅, nasazeno. NB po 30 snímcích/s hřeje méně, ale pořád.
-  **WISH vlastní zboží z obalů:** EAN pípnutý čtečkou, emoji, 3–4 políčka v obchodě. Čtečka EAN-13 přečte celý.
 - 2026-11-30 (Claude): Hlas nasazen – 6 MP3 v `public/hlas/` (původně ležely ve `zvuk/`, hra je tam nehledala;
   `vite preview` navíc servíroval starý `dist/`, takže na novém buildu hlas hrál až po pushi). `zvuk/` v `.gitignore`.
   Opravena předvolba u kanystru (strop 5 L / volná kapacita). Smazány `gemini-*.js`, `gemini-*.md`, myšlenková mapa
@@ -176,3 +167,7 @@ Pořadí: 1 a 4 souběžně → 3.
   Přání přesunuto do HISTORIE.md, popis v README. Bloky P5 a P6 doplněny se souhlasem uživatele.
 - 2026-12-05 (uživatel + Claude): Rodič vlastní zboží vyzkoušel (funguje) → sloučeno do `main` a nasazeno.
   Obchod: tečky útraty a 🗑️ už nepřečnívají košík. Ověřeno v headless Chrome i nové zboží s benzínem v košíku.
+- 2026-12-05 (uživatel + Claude): **Projekt přesunut z Dropboxu** do `AIWorkspace\projekty\Pumpar`; mezi PC
+  jen přes GitHub (pull na začátku, push na konci). Zdrojové nahrávky (`zvuk/`) přesunuty do
+  `Dropbox\Weby\Pumpar-zvuk`. README: blok P4, Technické řešení, Spuštění a Hlas podle nového stavu (P4 se
+  souhlasem uživatele); původní text v HISTORIE.md. Po přesunu typecheck ✅, testy 94/94 ✅.

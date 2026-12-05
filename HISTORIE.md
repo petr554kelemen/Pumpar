@@ -562,3 +562,33 @@ Doslovný text. Záznamy „Stav“ od 2026-11-28 zůstaly v Dev_notes.
   - ✅ **Čtečka EAN-13 přečte celý** (ověřeno 2026-11-28: TicTac `8 000500 164976` → `8000500164976`, bez mezer).
     Herní kódy mají 4 znaky (`codes.ts`), takže 13 číslic se od nich spolehlivě pozná. Dnes takový kód skončí
     jako `chyba`, tedy jako neznámý kód.
+
+---
+
+# Přesun z Dropboxu (2026-12-05)
+
+Projekt přesunut z Dropboxu do `AIWorkspace\projekty\Pumpar` (synchronizace jen přes GitHub), zdrojové
+nahrávky ze `zvuk/` do `Dropbox\Weby\Pumpar-zvuk`. Doslovný původní text z README:
+
+- Blok P4 (druhý řádek):
+  `node_modules/` a `dist/` jsou vyřazené z Dropboxu, mezipaměť Vite leží mimo Dropbox (`vite.config.ts`).
+- Technické řešení:
+  - **Vývoj probíhá výhradně na Windows notebooku** (tato složka, VS Code).
+  - **Stolní PC (Windows)** – je na něm Balabolka s českým hlasem; slouží jen k případnému generování zvuků
+    (soubory se do projektu dostanou přes Dropbox), nevyvíjí se na něm.
+  - **Node.js LTS** (v26). `node_modules/` a `dist/` jsou vyřazené ze synchronizace Dropboxu
+    (`Set-Content -Path <slozka> -Stream com.dropbox.ignored -Value 1`) – po smazání složky nastavit znovu.
+
+Pozn.: zmínka o Balabolce na stolním PC byla v rozporu s README → Hlas („Balabolka a gTTS se nepoužívají“,
+hlas Microsoft Jakub přes WinRT skript); v novém textu vynechána.
+
+## Stav 2026-11-28 (přesunuto z Dev_notes 2026-12-05)
+- 2026-11-28 (uživatel + Claude): **Kanystr `LA888`** – z WISH do hry, protože je to nutnost: velké auto se nevejde
+  na vlečku, takže při 0 nešlo natankovat (přišel na to hráč).
+  - U stojanu se kanystr natankuje (5 L, platí se), na 🅿️ se pak `LA888` + SPZ přelije do auta s animací.
+  - Kanystr je nakreslený (`kanystrIkona.ts`, emoji 🧴 vypadalo jako krém).
+  **Spotřeba** = podíl nádrže za směnu (½ / ¾ / 1¼), protože LA-01 za celou hru na rezervu nedojelo. Stará auta se
+  převedou sama (`pumpar.auta.verze`).
+  **Rozvrh nádrží** v `noveKolo`: auta jdou na rezervu postupně po směně, ne 2–3 naráz. Rodič přijal, že se
+  občas sejdou dvě. Testy 87 ✅, nasazeno. NB po 30 snímcích/s hřeje méně, ale pořád.
+  **WISH vlastní zboží z obalů:** EAN pípnutý čtečkou, emoji, 3–4 políčka v obchodě. Čtečka EAN-13 přečte celý.
