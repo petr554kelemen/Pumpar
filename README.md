@@ -207,7 +207,8 @@ Předškolák (5 let) se základními znalostmi počtů, bez čtenářských dov
   Telefon hru nezobrazuje: má **vlastní jednoduché stránky na výšku** (čtečka kódů – fáze 3, terminál – fáze 6).
 - **Vývoj probíhá na Windows ve VS Code** (složka `AIWorkspace\projekty\Pumpar`, mimo Dropbox). Na každém
   vývojovém PC je projekt naklonovaný z GitHubu; jiná synchronizace kódu není.
-- **Stolní PC (Windows)** – slouží jen k případnému generování zvuků, nevyvíjí se na něm. Nahrávky ukládá do
+- **Stolní PC (Windows)** – slouží jen k případnému generování zvuků (je na něm GoldWave na úpravu nahrávek),
+  nevyvíjí se na něm. Nahrávky ukládá do
   `Dropbox\Weby\Pumpar-zvuk`; do hry se hotové MP3 dostanou zkopírováním do `public/hlas/` a commitem (README → Hlas).
 - **Jazyk: TypeScript** (od 2026-11-16; původní jednosouborová hra byla v JS). TypeScript 7, režim `strict`,
   jen „odmazatelná“ syntaxe (`erasableSyntaxOnly` – bez `enum`/`namespace`), importy s příponou `.ts`.
